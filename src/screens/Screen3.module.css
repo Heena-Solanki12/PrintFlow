@@ -1,0 +1,133 @@
+.screen {
+  padding: 4px 20px 120px;
+  animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.summary {
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 4px 18px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.payRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+
+.payRow:last-child { border-bottom: none; }
+
+.payName {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 3px;
+  word-break: break-word;
+}
+
+.payMeta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.payPrice {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.payTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+
+.totalLabel {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.totalAmount {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.methodSection { margin-bottom: 16px; }
+
+.methodTitle {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.methods {
+  display: flex;
+  gap: 10px;
+}
+
+.method {
+  flex: 1;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.method.active {
+  border-color: var(--accent);
+  background: #FEF0ED;
+}
+
+.methodIcon { font-size: 22px; margin-bottom: 4px; }
+.methodLabel { font-size: 11px; font-weight: 600; }
+
+.secureChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FEF0ED;
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}

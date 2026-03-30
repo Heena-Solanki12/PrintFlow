@@ -1,0 +1,12 @@
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--paper);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.content {
+  /* no extra padding — each screen handles its own */
+}
