@@ -9,7 +9,7 @@
 }
 
 .title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 26px;
   font-weight: 800;
   line-height: 1.15;
@@ -56,7 +56,7 @@
 }
 
 .payPrice {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 700;
   font-size: 15px;
   flex-shrink: 0;
@@ -79,7 +79,7 @@
 }
 
 .totalAmount {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 26px;
   font-weight: 800;
 }

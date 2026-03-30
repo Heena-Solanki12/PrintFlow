@@ -26,7 +26,7 @@
 }
 
 .title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 26px;
   font-weight: 800;
   line-height: 1.15;
@@ -89,7 +89,7 @@
   border: none;
   border-radius: 12px;
   padding: 18px;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 700;
   font-size: 17px;
   cursor: pointer;
@@ -108,7 +108,7 @@
   border: 2px solid var(--border);
   border-radius: 12px;
   padding: 16px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 500;
   font-size: 15px;
   cursor: pointer;

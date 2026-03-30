@@ -1,10 +1,10 @@
 import { create } from 'zustand'
 import { createJobRecord, updateJobRecord } from '../services/firebase'
-// import { uploadFilesToPi } from '../services/api'
+import { uploadFilesToPi } from '../services/api'
 import { doc, onSnapshot } from "firebase/firestore"
 import { db } from '../services/firebase'
 
-const PRICE_BW    = 2   // ₹ per page B&W
+const PRICE_BW = 2   // ₹ per page B&W
 const PRICE_COLOR = 5   // ₹ per page Color
 
 function getExt(name) { return name.split('.').pop().toLowerCase() }
@@ -61,9 +61,9 @@ export const useJobStore = create((set, get) => ({
 
   setScreen: (screen) => set({ screen }),
   setPayMode: (payMode) => set({ payMode }),
-  
-  addLog: (msg) => set((s) => ({ 
-      statusLog: [...s.statusLog, { msg, time: new Date().toLocaleTimeString() }] 
+
+  addLog: (msg) => set((s) => ({
+    statusLog: [...s.statusLog, { msg, time: new Date().toLocaleTimeString() }]
   })),
 
   addFiles: (fileList) => {
@@ -121,79 +121,79 @@ export const useJobStore = create((set, get) => ({
   },
 
   listenToJob: (jobId) => {
-     // Listen to Firestore doc updates
-     const docRef = doc(db, 'jobs', jobId);
-     const unsubscribe = onSnapshot(docRef, (docSnap) => {
-       if (docSnap.exists()) {
-           const data = docSnap.data();
-           if (data.status) {
-               set({ printStatus: data.status, progress: data.progress || get().progress });
-           }
-           if (data.logMessage) {
-              get().addLog(data.logMessage);
-           }
-           if (data.status === 'ready') {
-               unsub();
-           }
-       }
-     });
+    // Listen to Firestore doc updates
+    const docRef = doc(db, 'jobs', jobId);
+    const unsubscribe = onSnapshot(docRef, (docSnap) => {
+      if (docSnap.exists()) {
+        const data = docSnap.data();
+        if (data.status) {
+          set({ printStatus: data.status, progress: data.progress || get().progress });
+        }
+        if (data.logMessage) {
+          get().addLog(data.logMessage);
+        }
+        if (data.status === 'ready') {
+          unsub();
+        }
+      }
+    });
 
-     const unsub = () => {
-         unsubscribe();
-         set({ unsubscribeFirestore: null });
-     };
-     set({ unsubscribeFirestore: unsub });
+    const unsub = () => {
+      unsubscribe();
+      set({ unsubscribeFirestore: null });
+    };
+    set({ unsubscribeFirestore: unsub });
   },
 
   startPrintJob: async () => {
-      const state = get()
-      const jid = genJobId()
-      
-      set({ jobId: jid, printStatus: 'queued', progress: 0 })
-      state.addLog('Payment confirmed · Job created: ' + jid)
+    const state = get()
+    const jid = genJobId()
 
-      try {
-           // 1. Create Job in Firestore
-           await createJobRecord(jid, {
-               sessionId: state.sessionId,
-               totalPrice: state.getGrandTotal(),
-               totalPages: state.getTotalPages(),
-               fileCount: state.files.length,
-               payMode: state.payMode
-           })
-           
-           // 2. Start Real-time listen
-           state.listenToJob(jid);
+    set({ jobId: jid, printStatus: 'queued', progress: 0 })
+    state.addLog('Payment confirmed · Job created: ' + jid)
 
-           state.addLog('Uploading files to Raspberry Pi…')
-           
-           set({ printStatus: 'uploaded', progress: 50 }); // simulated sync progress
-           
-           // 3. Upload to Pi (Wait for it)
-           // If Pi is not available, we catch error below. 
-           // Uncomment line below when RaspberryPi works.
-           // await uploadFilesToPi(jid, state.files);
-           
-           state.addLog('Files uploaded successfully ✓')
-           await updateJobRecord(jid, { status: 'printing', progress: 50 });
-           
-           // Mocked Print Process from here on if PI backend doesn't exist yet:
-           state.addLog('Converting files to PDF…')
-           await new Promise(r => setTimeout(r, 1200))
-           state.addLog('Sending to printer (lp command)…')
-           await updateJobRecord(jid, { status: 'printing', progress: 80 });
+    try {
+      // 1. Create Job in Firestore
+      await createJobRecord(jid, {
+        sessionId: state.sessionId,
+        totalPrice: state.getGrandTotal(),
+        totalPages: state.getTotalPages(),
+        fileCount: state.files.length,
+        payMode: state.payMode
+      })
 
-           await new Promise(r => setTimeout(r, 2000))
+      // 2. Start Real-time listen
+      state.listenToJob(jid);
 
-           state.addLog('Print complete! Cleaning up temp files…')
-           await updateJobRecord(jid, { status: 'ready', progress: 100 });
-           
-           // Go to complete screen
-           setTimeout(() => set({ screen: 5 }), 1500);
+      state.addLog('Uploading files to Raspberry Pi…')
 
-      } catch (err) {
-         state.addLog('Error: ' + err.message);
-      }
+      set({ printStatus: 'uploaded', progress: 50 }); // simulated sync progress
+
+      // 3. Upload to Pi (Wait for it)
+      // If Pi is not available, we catch error below. 
+      // Uncomment line below when RaspberryPi works.
+      await uploadFilesToPi(jid, state.files.map(f => f.file));
+
+      state.addLog('Files uploaded successfully ✓')
+      await updateJobRecord(jid, { status: 'printing', progress: 50 });
+
+      // Mocked Print Process from here on if PI backend doesn't exist yet:
+      state.addLog('Converting files to PDF…')
+      await new Promise(r => setTimeout(r, 1200))
+      state.addLog('Sending to printer (lp command)…')
+      await updateJobRecord(jid, { status: 'printing', progress: 80 });
+
+      await new Promise(r => setTimeout(r, 2000))
+
+      state.addLog('Print complete! Cleaning up temp files…')
+      await updateJobRecord(jid, { status: 'ready', progress: 100 });
+
+      // Go to complete screen
+      setTimeout(() => set({ screen: 5 }), 1500);
+
+    } catch (err) {
+      state.addLog('Error: ' + err.message);
+    }
   },
 
   reset: () => {

@@ -9,7 +9,7 @@
 }
 
 .title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 26px;
   font-weight: 800;
   line-height: 1.15;
@@ -59,7 +59,7 @@
 .fileDetails { flex: 1; min-width: 0; }
 
 .fileName {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 700;
   font-size: 14px;
   white-space: nowrap;
@@ -74,7 +74,7 @@
 }
 
 .filePrice {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 800;
   font-size: 16px;
   color: var(--accent);
@@ -108,7 +108,7 @@
   border-radius: 8px;
   border: 1.5px solid var(--border);
   background: transparent;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -154,7 +154,7 @@
 .copiesBtn:active { background: #E8E0D8; }
 
 .copiesVal {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 700;
   font-size: 18px;
   min-width: 24px;

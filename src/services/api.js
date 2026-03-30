@@ -1,5 +1,4 @@
-const RPI_API_BASE =
-  import.meta.env.VITE_RPI_API_URL || "http://192.168.1.42:5000";
+const RPI_API_BASE = "http://10.239.146.227:5000"
 
 export async function uploadFilesToPi(jobId, files) {
   const formData = new FormData();
@@ -7,7 +6,10 @@ export async function uploadFilesToPi(jobId, files) {
 
   files.forEach((file) => {
     formData.append('files', file);
-  });
+  })
+
+  console.log("Uploading files to Raspberry Pi:", formData);
+  console.log("URL:", `${RPI_API_BASE}/upload`);
 
   try {
     const response = await fetch(`${RPI_API_BASE}/upload`, {
